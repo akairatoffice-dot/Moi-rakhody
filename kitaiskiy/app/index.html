@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8251d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Китайский">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Китайский каждый день</title>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#16130f;--mute:#6c645c;--red:#c8251d;--grid:#f0b8b3;--jade:#127a5c;--amber:#b86a00;--card:#ffffff;--line:#e6e0d9;--soft:#fbf4f3}
+@media(prefers-color-scheme:dark){:root{--bg:#121110;--ink:#efe9e2;--mute:#a39a90;--red:#ff6a5c;--grid:#5a2622;--jade:#4fd1a5;--amber:#f0b04a;--card:#1b1917;--line:#2e2a27;--soft:#1f1716}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
+.zh{font-family:"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.j b{color:var(--jade)}.stat.a b{color:var(--amber)}
+.cells{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 16px}
+.cells i{width:6px;height:6px;border-radius:1px;background:var(--line)}
+.cells i.m{background:var(--jade)}.cells i.l{background:var(--amber)}.cells i.t{background:var(--red)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:16px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:env(safe-area-inset-top,0px)}
+.tabs button{border:0;border-radius:10px 10px 0 0;background:none;font-size:16px;padding:10px 14px;margin-bottom:-2px;border-bottom:2px solid transparent;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red);font-weight:700}
+.tabs .n{font-size:13px;color:var(--red);margin-left:4px}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.bar h2{font-size:21px;margin:0}
+.bar small{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px}
+.card.done{border-color:var(--jade)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.tzg{width:84px;height:84px;border:2px solid var(--red);position:relative;display:grid;place-items:center;background:var(--soft)}
+.tzg::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat}
+.tzg span{position:relative;z-index:1;font-size:46px;line-height:1;font-weight:700;text-align:center}
+.tzg.long span{font-size:30px}.tzg.xl span{font-size:19px}
+.py{font-size:20px;color:var(--red);font-weight:500}
+.ru{font-size:17px;font-weight:700;line-height:1.25}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin:4px 6px 0 0;border:1px solid var(--line);color:var(--mute)}
+.tag.m{color:var(--jade);border-color:var(--jade)}.tag.l{color:var(--amber);border-color:var(--amber)}.tag.u{color:var(--red);border-color:var(--red)}
+.ex{list-style:none;padding:0;margin:12px 0 0;border-top:1px solid var(--line)}
+.ex li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ex .q{font-weight:500}
+.ans{margin-top:6px;font-size:15px;color:var(--mute)}
+.ans .zh{font-size:19px;color:var(--ink)}
+.try{display:flex;gap:8px;margin-top:8px}
+input,textarea{font:16px system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.try input{flex:1}
+button{font:500 15px system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.res{margin-top:8px;font-size:15px}
+.res.ok{color:var(--jade)}.res.bad{color:var(--red)}
+.res .zh{font-size:18px}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.marks button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;padding:8px 4px;line-height:1.2}
+.marks .box{width:20px;height:20px;flex:none;border:2px solid currentColor;border-radius:5px;display:grid;place-items:center;font-size:14px;font-weight:700}
+.marks button.on{color:#fff}
+.marks button.on.m{background:var(--jade);border-color:var(--jade)}
+.marks button.on.d2{background:var(--amber);border-color:var(--amber)}
+.marks button.on.w{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.small{font-size:14px;padding:6px 10px;min-height:36px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:16px}
+.ex summary{font-weight:500;font-size:14px;color:var(--mute);margin-top:6px}
+textarea{width:100%;min-height:120px;font:14px/1.5 ui-monospace,monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.note{font-size:14px;color:var(--mute)}
+.form{display:grid;gap:8px;margin-bottom:8px}
+.form input,.form textarea{width:100%}
+.mine{list-style:none;padding:0;margin:12px 0 0}
+.mine li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mine .h{font-size:24px;min-width:2.2em}
+.mine .t{font-size:15px}
+.mine .t small{display:block;color:var(--mute);font-size:13px}
+label.n{display:flex;gap:8px;align-items:center}
+label.n input{width:76px}
+#install{display:none;margin:0 0 14px;width:100%}
+.howto{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Китайский каждый день</h1>
+  <p class="sub" id="sub">HSK4 и ваши слова</p>
+  <button class="pri" id="install">Установить на телефон</button>
+  <div class="howto" id="howto" hidden></div>
+
+  <div class="stats">
+    <div class="stat j"><b id="sM">0</b><span>пройдено</span></div>
+    <div class="stat a"><b id="sL">0</b><span>в работе</span></div>
+    <div class="stat"><b id="sN">0</b><span>новых впереди</span></div>
+  </div>
+  <div class="cells" id="cells" aria-label="Карта всех слов"></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabToday" aria-selected="true">Сегодня</button>
+    <button role="tab" id="tabMine" aria-selected="false">Мои слова<span class="n" id="mineN"></span></button>
+    <button role="tab" id="tabMore" aria-selected="false">Ещё</button>
+  </div>
+
+  <section id="pToday">
+    <div class="bar"><h2 id="today">Сегодня</h2><small id="left"></small></div>
+    <div id="list"><div class="empty">Загружаю слова…</div></div>
+  </section>
+
+  <section id="pMine" hidden>
+    <div class="bar"><h2>Мои слова</h2><small id="mineInfo"></small></div>
+    <p class="note" style="margin-top:0">Новые слова приходят на изучение раньше слов из учебника.</p>
+    <form id="addForm" class="form">
+      <input id="fHz" lang="zh" placeholder="汉字 — иероглифы (обязательно)" autocomplete="off" required>
+      <input id="fPy" placeholder="pinyin" autocomplete="off">
+      <input id="fRu" placeholder="перевод (обязательно)" autocomplete="off" required>
+      <textarea id="fEx" placeholder="Примеры, по одному в строке:&#10;我们是好朋友。 | Wǒmen shì hǎo péngyou. | Мы хорошие друзья."></textarea>
+      <div class="row"><button class="pri">Добавить слово</button><span class="note" id="addMsg"></span></div>
+    </form>
+    <details>
+      <summary>Добавить списком</summary>
+      <p class="note">По одному слову в строке: <span class="zh">汉字</span> | pinyin | перевод</p>
+      <textarea id="bulk" placeholder="认识 | rènshi | знать, быть знакомым"></textarea>
+      <div class="row"><button class="pri" id="bulkBtn">Добавить все</button><span class="note" id="bulkMsg"></span></div>
+    </details>
+    <ul class="mine" id="mineList"></ul>
+  </section>
+
+  <section id="pMore" hidden>
+    <details open>
+      <summary>Как это работает</summary>
+      <p>Каждый день до 5 слов: сначала те, что пора повторить, потом ваши новые слова, потом слова учебника HSK4 по порядку.</p>
+      <p><b style="color:var(--jade)">✓ Пройдено</b> — слово больше не появится.<br>
+      <b style="color:var(--amber)">✓ Через 2 дня</b> — вернётся через 2 дня.<br>
+      <b>✓ Через неделю</b> — вернётся через 7 дней.<br>
+      Не отметили ничего — слово будет приходить каждый день, пока не нажмёте «Пройдено».</p>
+      <p>Под словом примеры на русском. Напишите их по-китайски, иероглифами или пиньинем, тоны не обязательны. Совпадение 70% и выше — слово пройдено.</p>
+      <p>Приложение работает без интернета. Прогресс хранится на этом телефоне: время от времени сохраняйте копию.</p>
+    </details>
+    <details>
+      <summary>Настройки</summary>
+      <div class="row"><label class="n">Слов в день <input type="number" id="perDay" min="1" max="30" value="5"></label></div>
+    </details>
+    <details>
+      <summary>Резервная копия</summary>
+      <p class="note">Сохраните файл с прогрессом и своими словами. На новом телефоне откройте его кнопкой «Загрузить из файла».</p>
+      <div class="row"><button id="exp">Сохранить файл</button><button id="impBtn">Загрузить из файла</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+      <p class="note" id="bakMsg"></p>
+    </details>
+    <details>
+      <summary>Сброс</summary>
+      <div class="row"><button id="reset">Сбросить прогресс</button><span class="note" id="resetMsg"></span></div>
+    </details>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ds(new Date(y,m-1,d+n))};
+let TODAY=ds(new Date());
+const key=s=>[...s].map(c=>c.codePointAt(0).toString(36)).join('_');
+const LS='zh-app-v1';
+
+let BOOK=[];
+let S={prog:{},plans:{},perDay:5,mine:[]};
+try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+const allWords=()=>{const seen=new Set(),out=[];for(const w of S.mine.map(w=>({...w,mine:true})).concat(BOOK)){if(seen.has(w.hz))continue;seen.add(w.hz);out.push(w)}return out};
+let INDEX=new Map();
+const byId=id=>INDEX.get(id);
+
+function plan(){
+  const words=allWords(),n=S.perDay||5;
+  if(!BOOK.length)return [];
+  const cur=(S.plans[TODAY]||[]).filter(byId);
+  if(cur.length>=n)return cur;
+  const due=words.filter(w=>{const p=S.prog[w.hz];return p&&p.st!=='m'&&p.due<=TODAY&&!cur.includes(w.hz)}).sort((a,b)=>S.prog[a.hz].due.localeCompare(S.prog[b.hz].due)).map(w=>w.hz);
+  const fresh=words.filter(w=>!S.prog[w.hz]).map(w=>w.hz);
+  const pick=cur.concat(due,fresh).slice(0,n);
+  pick.forEach(id=>{if(!S.prog[id])S.prog[id]={st:'l',due:TODAY,mark:''}});
+  if(JSON.stringify(pick)!==JSON.stringify(S.plans[TODAY])){
+    S.plans[TODAY]=pick;
+    Object.keys(S.plans).forEach(k=>{if(k<addDays(TODAY,-10))delete S.plans[k]});
+    save();
+  }
+  return pick;
+}
+
+function mark(id,kind){
+  const p=S.prog[id];if(!p)return;
+  if(p.mark===kind&&p.markDay===TODAY){p.mark='';p.st='l';p.due=TODAY}
+  else{p.mark=kind;p.markDay=TODAY;if(kind==='m')p.st='m';else{p.st='l';p.due=addDays(TODAY,kind==='d2'?2:7)}}
+  save();render();
+}
+
+const strip=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function lev(a,b){const A=[...a],B=[...b];let prev=Array.from({length:B.length+1},(_,i)=>i);for(let i=1;i<=A.length;i++){const cur=[i];for(let j=1;j<=B.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(A[i-1]===B[j-1]?0:1));prev=cur}return prev[B.length]}
+const sim=(a,b)=>{a=strip(a);b=strip(b);if(!a||!b)return 0;return 1-lev(a,b)/Math.max([...a].length,[...b].length)};
+const results={};
+function check(id,i,val){
+  const w=byId(id),e=w.ex[i];
+  const pct=Math.round(Math.max(sim(val,e[0]),sim(val,e[1]||''))*100);
+  const p=S.prog[id];p.tries=(p.tries||0)+1;
+  const right='<br>Образец: <span class="zh">'+esc(e[0])+'</span> · '+esc(e[1]);
+  if(pct>=70){p.st='m';p.mark='m';p.markDay=TODAY;results[id+'#'+i]={ok:true,html:'Совпадение '+pct+'% — слово пройдено ✓'+right}}
+  else results[id+'#'+i]={ok:false,html:'Совпадение '+pct+'%. Нужно 70%, попробуйте ещё'+right};
+  save();render();
+  const el=document.querySelector('[data-res="'+key(id)+'-'+i+'"]');if(el)el.scrollIntoView({block:'nearest'});
+}
+
+function render(){
+  INDEX=new Map(allWords().map(w=>[w.hz,w]));
+  const words=allWords(),ids=plan();
+  let m=0,l=0,n=0;
+  $('cells').innerHTML=words.map(w=>{const p=S.prog[w.hz];const c=!p?'':p.st==='m'?'m':ids.includes(w.hz)?'t':'l';if(!p)n++;else if(p.st==='m')m++;else l++;return '<i class="'+c+'"></i>'}).join('');
+  $('sM').textContent=m;$('sL').textContent=l;$('sN').textContent=n;
+  $('sub').textContent=BOOK.length+' слов HSK4 · '+S.mine.length+' своих · '+(S.perDay||5)+' в день';
+  $('mineN').textContent=S.mine.length?String(S.mine.length):'';
+  $('today').textContent='Сегодня, '+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  const open=ids.filter(id=>{const p=S.prog[id];return !(p.mark&&p.markDay===TODAY)}).length;
+  $('left').textContent=ids.length?(open?'осталось отметить: '+open:'всё отмечено ✓'):'';
+  renderMine();
+  if(!words.length)return;
+  if(!ids.length){$('list').innerHTML='<div class="empty">На сегодня слов нет: всё пройдено или ждёт повторения. Добавьте новые слова во вкладке «Мои слова».</div>';return}
+  $('list').innerHTML=ids.map(id=>{
+    const w=byId(id),p=S.prog[id],cid=key(id),len=[...w.hz].length;
+    const on=k=>p.mark===k&&p.markDay===TODAY?' on':'';
+    const st=p.st==='m'?'<span class="tag m">пройдено</span>':p.tries||p.markDay?'<span class="tag l">повторение</span>':'<span class="tag">новое</span>';
+    const src=w.mine?'<span class="tag u">моё слово</span>':'<span class="tag">'+esc(w.src||'')+'</span>';
+    const ex=(w.ex||[]).slice(0,3);
+    return '<article class="card'+(p.st==='m'?' done':'')+'">'+
+     '<div class="head"><div class="tzg'+(len>=4?' xl':len>=2?' long':'')+'"><span class="zh">'+esc(w.hz)+'</span></div>'+
+     '<div><div class="py">'+esc(w.py)+'</div><div class="ru">'+esc(w.ru)+'</div>'+st+src+'</div></div>'+
+     '<ul class="ex">'+ex.map((e,i)=>{const r=results[id+'#'+i];return '<li><div class="q">'+esc(e[2])+'</div>'+
+       '<form class="try" data-id="'+esc(id)+'" data-i="'+i+'"><input autocomplete="off" autocapitalize="off" lang="zh" placeholder="Напишите по-китайски"><button class="pri">Проверить</button></form>'+
+       '<div class="res'+(r?(r.ok?' ok':' bad'):'')+'" data-res="'+cid+'-'+i+'">'+(r?r.html:'')+'</div>'+
+       '<details><summary>Показать ответ</summary><div class="ans"><span class="zh">'+esc(e[0])+'</span><br>'+esc(e[1])+'</div></details></li>'}).join('')+
+       (ex.length?'':'<li class="note">Примеров нет. Добавьте их во вкладке «Мои слова».</li>')+'</ul>'+
+     '<div class="marks">'+
+       '<button class="m'+on('m')+'" data-mark="m" data-id="'+esc(id)+'"><span class="box">'+(on('m')?'✓':'')+'</span>Пройдено</button>'+
+       '<button class="d2'+on('d2')+'" data-mark="d2" data-id="'+esc(id)+'"><span class="box">'+(on('d2')?'✓':'')+'</span>Через 2 дня</button>'+
+       '<button class="w'+on('w')+'" data-mark="w" data-id="'+esc(id)+'"><span class="box">'+(on('w')?'✓':'')+'</span>Через неделю</button>'+
+     '</div></article>';
+  }).join('');
+}
+
+function renderMine(){
+  $('mineInfo').textContent=S.mine.length?S.mine.length+' слов':'';
+  $('mineList').innerHTML=S.mine.length?S.mine.slice().reverse().map(w=>{const p=S.prog[w.hz];const st=!p?'ждёт очереди':p.st==='m'?'пройдено':'в работе';
+    return '<li><span class="h zh">'+esc(w.hz)+'</span><span class="t">'+esc(w.py||'')+' — '+esc(w.ru)+'<small>'+st+' · примеров: '+(w.ex||[]).length+'</small></span><button class="small" data-del="'+esc(w.hz)+'">Удалить</button></li>'}).join(''):'<li class="note">Пока пусто. Добавьте первое слово выше.</li>';
+}
+
+function addWords(items){
+  const have=new Set(S.mine.map(w=>w.hz));let n=0;
+  for(const it of items){
+    const hz=(it.hz||'').trim();if(!hz||have.has(hz))continue;have.add(hz);
+    const b=BOOK.find(x=>x.hz===hz);
+    S.mine.push({hz,py:it.py||(b&&b.py)||'',ru:it.ru||(b&&b.ru)||'',ex:(it.ex&&it.ex.length?it.ex:(b&&b.ex)||[]),added:Date.now()});n++;
+  }
+  save();render();return n;
+}
+$('addForm').addEventListener('submit',e=>{e.preventDefault();
+  const ex=$('fEx').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]&&a.length>=2).map(a=>[a[0],a.length>2?a[1]:'',a[a.length-1]]);
+  const n=addWords([{hz:$('fHz').value,py:$('fPy').value.trim(),ru:$('fRu').value.trim(),ex}]);
+  $('addMsg').textContent=n?'Добавлено ✓':'Такое слово уже есть';
+  if(n)['fHz','fPy','fRu','fEx'].forEach(i=>$(i).value='');
+});
+$('bulkBtn').onclick=()=>{const items=$('bulk').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(a=>({hz:a[0],py:a[1]||'',ru:a[2]||''}));
+  const n=addWords(items);$('bulkMsg').textContent=n?'Добавлено слов: '+n:'Новых слов не найдено';if(n)$('bulk').value=''};
+$('mineList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.armed){S.mine=S.mine.filter(w=>w.hz!==b.dataset.del);save();render()}
+  else{b.dataset.armed='1';b.textContent='Точно?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Удалить'}},4000)}});
+
+$('list').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const v=f.querySelector('input').value.trim();if(v)check(f.dataset.id,+f.dataset.i,v)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-mark]');if(b)mark(b.dataset.id,b.dataset.mark)});
+
+const tabs={today:['tabToday','pToday'],mine:['tabMine','pMine'],more:['tabMore','pMore']};
+const tab=t=>{for(const k in tabs){$(tabs[k][0]).setAttribute('aria-selected',k===t);$(tabs[k][1]).hidden=k!==t}};
+$('tabToday').onclick=()=>tab('today');$('tabMine').onclick=()=>tab('mine');$('tabMore').onclick=()=>tab('more');
+
+$('perDay').value=S.perDay||5;
+$('perDay').onchange=e=>{S.perDay=Math.max(1,Math.min(30,+e.target.value||5));save();render()};
+$('reset').onclick=e=>{const b=e.target;if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Точно сбросить прогресс?';setTimeout(()=>{delete b.dataset.armed;b.textContent='Сбросить прогресс'},4000);return}
+  S.prog={};S.plans={};save();render();delete b.dataset.armed;b.textContent='Сбросить прогресс';$('resetMsg').textContent='Прогресс сброшен'};
+
+$('exp').onclick=async()=>{
+  const name='kitaiskiy-'+TODAY+'.json',data=JSON.stringify(S);
+  const file=new File([data],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});$('bakMsg').textContent='Готово ✓';return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();$('bakMsg').textContent='Файл сохранён в «Загрузки» ✓';
+};
+$('impBtn').onclick=()=>$('impFile').click();
+$('impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const o=JSON.parse(await f.text());if(!o.prog)throw 0;S=Object.assign({prog:{},plans:{},perDay:5,mine:[]},o);save();$('perDay').value=S.perDay;render();$('bakMsg').textContent='Прогресс загружен ✓'}
+  catch(err){$('bakMsg').textContent='Это не файл копии'}e.target.value=''};
+
+// установка
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').style.display='block'});
+$('install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('install').style.display='none'};
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$('howto').hidden=false;$('howto').textContent='Чтобы установить: нажмите «Поделиться» внизу Safari, затем «На экран „Домой“».'}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+// новый день, если приложение открыто через полночь
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ds(new Date())!==TODAY){TODAY=ds(new Date());render()}});
+
+fetch('words.json').then(r=>r.json()).then(d=>{BOOK=d;render()}).catch(()=>{$('list').innerHTML='<div class="empty">Не удалось загрузить слова. Откройте приложение один раз с интернетом.</div>'});
+}
+</script>
+</body>
+</html>
