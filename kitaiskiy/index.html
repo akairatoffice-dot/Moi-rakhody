@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Китайский каждый день</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6,9 +7,9 @@
 /* VOICE everyday study, calm and focused
    IDEA a 田字格 practice notebook: each word sits in a red-ruled character box, like a school copybook
    PICTURE the large hanzi in its tianzige box on each card, plus a progress grid of every word as a cell
-   COLOUR pure white paper, ink #16130f, cinnabar red #c8251d, jade #127a5c for "learned", soft grid red
+   COLOUR pure white paper, ink #16130f, cinnabar red #c8251d, jade #127a5c for "learned", amber for review
    TYPE Noto Serif SC for hanzi, Onest for Russian text
-   LAYOUT phone: header with grid, then 5 cards stacked; laptop: same single column up to 760px */
+   LAYOUT one column up to 760px: title, stats + grid, tabs, then cards; phone identical, tighter */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#16130f,#efe9e2);--mute:light-dark(#6c645c,#a39a90);--red:light-dark(#c8251d,#ff6a5c);--grid:light-dark(#f0b8b3,#5a2622);--jade:light-dark(#127a5c,#4fd1a5);--amber:light-dark(#b86a00,#f0b04a);--card:light-dark(#ffffff,#1b1917);--line:light-dark(#e6e0d9,#2e2a27);--soft:light-dark(#fbf4f3,#1f1716)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -22,38 +23,45 @@ h1{font-size:clamp(30px,6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:
 .stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .stat b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mute)}
-.stat.j b{color:var(--jade)}.stat.a b{color:var(--amber)}.stat.r b{color:var(--red)}
-.cells{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0 22px}
-.cells i{width:14px;height:14px;border-radius:3px;background:var(--line)}
+.stat.j b{color:var(--jade)}.stat.a b{color:var(--amber)}
+.cells{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0 20px}
+.cells i{width:6px;height:6px;border-radius:1px;background:var(--line)}
 .cells i.m{background:var(--jade)}.cells i.l{background:var(--amber)}.cells i.t{background:var(--red)}
-.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:16px}
+.tabs button{border:0;border-radius:10px 10px 0 0;background:none;font-size:16px;padding:10px 16px;margin-bottom:-2px;border-bottom:2px solid transparent;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red);font-weight:700}
+.tabs button .n{font-size:13px;color:var(--red);margin-left:4px}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}
 .bar h2{font-size:22px;margin:0}
 .bar small{color:var(--mute);font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
 .card.done{border-color:var(--jade)}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .tzg{width:96px;height:96px;border:2px solid var(--red);position:relative;display:grid;place-items:center;background:var(--soft)}
-.tzg::before,.tzg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat}
-.tzg span{position:relative;z-index:1;font-size:52px;line-height:1;font-weight:700}
-.tzg.long span{font-size:34px}.tzg.xl span{font-size:24px}
+.tzg::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat}
+.tzg span{position:relative;z-index:1;font-size:52px;line-height:1;font-weight:700;text-align:center}
+.tzg.long span{font-size:34px}.tzg.xl span{font-size:22px}
 .py{font-size:20px;color:var(--red);font-weight:500}
 .ru{font-size:18px;font-weight:700;line-height:1.25}
-.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin-top:4px;border:1px solid var(--line);color:var(--mute)}
-.tag.m{color:var(--jade);border-color:var(--jade)}.tag.l{color:var(--amber);border-color:var(--amber)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin:4px 6px 0 0;border:1px solid var(--line);color:var(--mute)}
+.tag.m{color:var(--jade);border-color:var(--jade)}.tag.l{color:var(--amber);border-color:var(--amber)}.tag.u{color:var(--red);border-color:var(--red)}
 .ex{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}
 .ex li{padding:12px 0;border-bottom:1px solid var(--line)}
 .ex .q{font-weight:500}
-.ex .ans{margin-top:6px;font-size:15px;color:var(--mute)}
-.ex .ans .zh{font-size:19px;color:var(--ink)}
+.ex .q small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+.ans{margin-top:6px;font-size:15px;color:var(--mute)}
+.ans .zh{font-size:19px;color:var(--ink)}
 .try{display:flex;gap:8px;margin-top:8px}
-.try input{flex:1;font:16px Onest,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.try input:focus{outline:2px solid var(--red);border-color:transparent}
+input,textarea{font:16px Onest,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.try input{flex:1}
 button{font:500 15px Onest,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
 button:hover{border-color:var(--ink)}
 button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
 button.pri{background:var(--red);border-color:var(--red);color:#fff}
 .res{margin-top:8px;font-size:15px}
-.res.ok{color:var(--jade)}.res.bad{color:var(--red)}
+.res.ok{color:var(--jade)}.res.bad{color:var(--red)}.res.wait{color:var(--mute)}
 .res .zh{font-size:18px}
 .marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .marks button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;padding:8px 6px;line-height:1.2}
@@ -62,159 +70,236 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 .marks button.on.m{background:var(--jade);border-color:var(--jade)}
 .marks button.on.d2{background:var(--amber);border-color:var(--amber)}
 .marks button.on.w{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.reveal{font-size:14px;padding:6px 10px;min-height:36px;margin-top:6px}
+.small{font-size:14px;padding:6px 10px;min-height:36px;margin-top:6px}
 .empty{border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mute)}
 details{border-top:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:700;font-size:17px}
-textarea{width:100%;min-height:150px;font:14px/1.5 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,monospace}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .note{font-size:14px;color:var(--mute)}
+.form{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px}
+.form input{width:100%}
+.mine{list-style:none;padding:0;margin:12px 0 0}
+.mine li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mine .h{font-size:24px;min-width:2.2em}
+.mine .t{font-size:15px}
+.mine .t small{display:block;color:var(--mute);font-size:13px}
+.sync{font-size:13px;color:var(--mute);margin:-12px 0 16px}
 label.n{display:flex;gap:8px;align-items:center}
-label.n input{width:70px;font:16px Onest;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-@media(max-width:480px){.head{grid-template-columns:auto minmax(0,1fr);gap:12px}.tzg{width:80px;height:80px}.tzg span{font-size:44px}.marks button{flex-direction:column;font-size:13px}}
+label.n input{width:76px}
+@media(max-width:560px){.form{grid-template-columns:1fr}.tzg{width:80px;height:80px}.tzg span{font-size:44px}.tzg.long span{font-size:28px}.tzg.xl span{font-size:19px}.head{gap:12px}.marks button{flex-direction:column;font-size:13px}.tabs button{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 
 <div class="wrap">
   <h1>Китайский каждый день</h1>
-  <p class="sub" id="sub">5 слов в день, повторение по галочкам</p>
+  <p class="sub" id="sub">HSK4 и ваши слова · 5 в день</p>
 
   <div class="stats">
     <div class="stat j"><b id="sM">0</b><span>пройдено</span></div>
-    <div class="stat a"><b id="sL">0</b><span>на повторении</span></div>
+    <div class="stat a"><b id="sL">0</b><span>в работе</span></div>
     <div class="stat"><b id="sN">0</b><span>новых впереди</span></div>
   </div>
-  <div class="cells" id="cells" aria-label="Карта всех слов"></div>
+  <div class="cells" id="cells" aria-label="Карта всех слов: зелёные пройдены, жёлтые на повторении, красные сегодня"></div>
+  <p class="sync" id="sync">Прогресс сохраняется в этом браузере</p>
 
-  <div class="bar"><h2 id="today">Сегодня</h2><small id="left"></small></div>
-  <div id="list"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabToday" aria-selected="true">Сегодня</button>
+    <button role="tab" id="tabMine" aria-selected="false">Мои слова<span class="n" id="mineN"></span></button>
+  </div>
 
-  <details>
-    <summary>Как это работает</summary>
-    <p>Каждый день — до 5 слов. Под словом три галочки:</p>
-    <p><b style="color:var(--jade)">✓ Пройдено</b> — слово больше не появится.<br>
-    <b style="color:var(--amber)">✓ Через 2 дня</b> — вернётся через 2 дня.<br>
-    <b>✓ Через неделю</b> — вернётся через 7 дней.<br>
-    Если ничего не отметить, слово будет появляться каждый день, пока не нажмёте «Пройдено».</p>
-    <p>Под словом — примеры на русском. Напишите перевод на китайском (иероглифами или пиньинем, тоны можно не ставить). Если совпадение 70% и выше — слово автоматически считается пройденным.</p>
-  </details>
+  <section id="pToday">
+    <div class="bar"><h2 id="today">Сегодня</h2><small id="left"></small></div>
+    <div id="list"><div class="empty">Загружаю слова…</div></div>
 
-  <details>
-    <summary>Мои материалы</summary>
-    <p class="note">Каждое слово — блок, разделённый пустой строкой. Первая строка: <span class="zh">汉字</span> | pinyin | перевод. Следующие строки — примеры: <span class="zh">句子</span> | pinyin | перевод.</p>
-    <textarea id="imp" placeholder="学习 | xuéxí | учиться&#10;我在学习中文。 | Wǒ zài xuéxí zhōngwén. | Я изучаю китайский язык."></textarea>
-    <div class="row"><button class="pri" id="impBtn">Добавить слова</button><span class="note" id="impMsg"></span></div>
-    <div class="row"><label class="n">Слов в день <input type="number" id="perDay" min="1" max="30" value="5"></label></div>
-  </details>
+    <details>
+      <summary>Как это работает</summary>
+      <p>Каждый день до 5 слов: сначала те, что пора повторить, потом ваши новые слова, потом слова из учебника HSK4 по порядку.</p>
+      <p><b style="color:var(--jade)">✓ Пройдено</b> — слово больше не появится.<br>
+      <b style="color:var(--amber)">✓ Через 2 дня</b> — вернётся через 2 дня.<br>
+      <b>✓ Через неделю</b> — вернётся через 7 дней.<br>
+      Не отметили ничего — слово будет приходить каждый день, пока не нажмёте «Пройдено».</p>
+      <p>Под словом примеры на русском. Напишите их по-китайски, иероглифами или пиньинем, тоны не обязательны. Совпадение от 70% засчитывает слово как пройденное. Если дословно не совпало, Claude проверит смысл: другой правильный перевод тоже засчитается.</p>
+    </details>
+    <details>
+      <summary>Настройки</summary>
+      <div class="row"><label class="n">Слов в день <input type="number" id="perDay" min="1" max="30" value="5"></label></div>
+      <div class="row"><button id="reset">Сбросить прогресс</button><span class="note" id="resetMsg"></span></div>
+    </details>
+  </section>
 
-  <details>
-    <summary>Резервная копия прогресса</summary>
-    <p class="note">Прогресс хранится в этом браузере. Скопируйте текст ниже, чтобы перенести его на другое устройство, или вставьте сохранённый и нажмите «Восстановить».</p>
-    <textarea id="bak"></textarea>
-    <div class="row"><button id="bakShow">Показать копию</button><button id="bakLoad">Восстановить</button><button id="reset">Сбросить всё</button><span class="note" id="bakMsg"></span></div>
-  </details>
+  <section id="pMine" hidden>
+    <div class="bar"><h2>Мои слова</h2><small id="mineInfo"></small></div>
+    <p class="note" style="margin-top:0">Впишите слово. Достаточно иероглифов: пиньинь, перевод и примеры Claude заполнит сам. Новые слова приходят на изучение раньше слов из учебника.</p>
+    <form id="addForm">
+      <div class="form">
+        <input id="fHz" lang="zh" placeholder="汉字 (обязательно)" autocomplete="off" required>
+        <input id="fPy" placeholder="pinyin" autocomplete="off">
+        <input id="fRu" placeholder="перевод" autocomplete="off">
+      </div>
+      <div class="row"><button class="pri" id="addBtn">Добавить слово</button><span class="note" id="addMsg"></span></div>
+    </form>
+    <details>
+      <summary>Добавить списком</summary>
+      <p class="note">По одному слову в строке: <span class="zh">汉字</span> | pinyin | перевод. Пиньинь и перевод можно не писать.</p>
+      <textarea id="bulk" placeholder="认识 | rènshi | знать, быть знакомым&#10;机会"></textarea>
+      <div class="row"><button class="pri" id="bulkBtn">Добавить все</button><span class="note" id="bulkMsg"></span></div>
+    </details>
+    <ul class="mine" id="mineList"></ul>
+  </section>
 </div>
 
 <script>
 {
-// ===== СЛОВА: сюда добавляются материалы (hz | py | ru, примеры) =====
-const BASE = [
- {hz:"你好",py:"nǐ hǎo",ru:"здравствуйте",ex:[["你好，我叫安娜。","Nǐ hǎo, wǒ jiào Ānnà.","Здравствуйте, меня зовут Анна."],["老师，你好！","Lǎoshī, nǐ hǎo!","Здравствуйте, учитель!"]]},
- {hz:"谢谢",py:"xièxie",ru:"спасибо",ex:[["谢谢你！","Xièxie nǐ!","Спасибо тебе!"],["谢谢，不用了。","Xièxie, bú yòng le.","Спасибо, не нужно."]]},
- {hz:"学习",py:"xuéxí",ru:"учиться, изучать",ex:[["我学习中文。","Wǒ xuéxí zhōngwén.","Я изучаю китайский."],["他每天学习。","Tā měitiān xuéxí.","Он учится каждый день."],["学习很重要。","Xuéxí hěn zhòngyào.","Учёба очень важна."]]},
- {hz:"朋友",py:"péngyou",ru:"друг",ex:[["他是我的朋友。","Tā shì wǒ de péngyou.","Он мой друг."],["我有很多朋友。","Wǒ yǒu hěn duō péngyou.","У меня много друзей."]]},
- {hz:"喜欢",py:"xǐhuan",ru:"нравиться, любить",ex:[["我喜欢喝茶。","Wǒ xǐhuan hē chá.","Я люблю пить чай."],["你喜欢中国吗？","Nǐ xǐhuan Zhōngguó ma?","Тебе нравится Китай?"]]},
- {hz:"吃饭",py:"chī fàn",ru:"есть, кушать",ex:[["我们去吃饭吧。","Wǒmen qù chī fàn ba.","Пойдём поедим."],["你吃饭了吗？","Nǐ chī fàn le ma?","Ты поел?"]]},
- {hz:"今天",py:"jīntiān",ru:"сегодня",ex:[["今天很热。","Jīntiān hěn rè.","Сегодня очень жарко."],["今天星期一。","Jīntiān xīngqī yī.","Сегодня понедельник."]]},
- {hz:"工作",py:"gōngzuò",ru:"работа, работать",ex:[["我在银行工作。","Wǒ zài yínháng gōngzuò.","Я работаю в банке."],["你的工作忙吗？","Nǐ de gōngzuò máng ma?","Твоя работа загружена?"]]},
- {hz:"多少钱",py:"duōshao qián",ru:"сколько стоит",ex:[["这个多少钱？","Zhège duōshao qián?","Сколько это стоит?"],["苹果多少钱一斤？","Píngguǒ duōshao qián yì jīn?","Сколько стоят яблоки за цзинь?"]]},
- {hz:"明天",py:"míngtiān",ru:"завтра",ex:[["明天见！","Míngtiān jiàn!","До завтра!"],["明天我去北京。","Míngtiān wǒ qù Běijīng.","Завтра я еду в Пекин."]]},
- {hz:"水",py:"shuǐ",ru:"вода",ex:[["我想喝水。","Wǒ xiǎng hē shuǐ.","Я хочу пить воду."],["请给我一杯水。","Qǐng gěi wǒ yì bēi shuǐ.","Дайте мне, пожалуйста, стакан воды."]]},
- {hz:"家",py:"jiā",ru:"дом, семья",ex:[["我回家了。","Wǒ huí jiā le.","Я вернулся домой."],["你家有几口人？","Nǐ jiā yǒu jǐ kǒu rén?","Сколько человек в твоей семье?"]]}
-];
-
-const KEY='zh-daily-v1';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ds(new Date(y,m-1,d+n))};
 const TODAY=ds(new Date());
+const key=s=>[...s].map(c=>c.codePointAt(0).toString(36)).join('_');
+const LS='zh-daily-v2';
 
-let S={prog:{},plans:{},custom:[],perDay:5};
-try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let BOOK=[],MINE=[],GEN={};
+let S={prog:{},plans:{},perDay:5};
+let db=null,uid=null,sample=null,stateRef=null,saving=Promise.resolve(),dirty=false;
 
-const allWords=()=>BASE.concat(S.custom).map(w=>({...w,id:w.hz}));
-const byId=id=>allWords().find(w=>w.id===id);
+try{const r=localStorage.getItem(LS)||localStorage.getItem('zh-daily-v1');if(r){const o=JSON.parse(r);S.prog=o.prog||{};S.plans=o.plans||{};S.perDay=o.perDay||5}}catch(e){}
+
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  if(!stateRef)return;
+  dirty=true;
+  saving=saving.then(async()=>{if(!dirty)return;dirty=false;
+    try{await stateRef.set({prog:S.prog,plans:S.plans,perDay:S.perDay,updated:Date.now()});$('sync').textContent='Прогресс сохранён в облаке ✓'}
+    catch(e){$('sync').textContent='Не удалось сохранить в облако, сохранено в браузере'}});
+}
+
+const allWords=()=>{const seen=new Set();const out=[];
+  for(const w of MINE.concat(BOOK)){if(seen.has(w.hz))continue;seen.add(w.hz);out.push(w)}return out};
+let INDEX=new Map();
+const reindex=()=>{INDEX=new Map(allWords().map(w=>[w.hz,w]))};
+const byId=id=>INDEX.get(id);
 
 function plan(){
-  if(S.plans[TODAY]) return S.plans[TODAY].filter(byId);
   const words=allWords(),n=S.perDay||5;
-  const due=words.filter(w=>{const p=S.prog[w.id];return p&&p.st!=='m'&&p.due<=TODAY})
-    .sort((a,b)=>S.prog[a.id].due.localeCompare(S.prog[b.id].due));
-  const fresh=words.filter(w=>!S.prog[w.id]);
-  const pick=due.concat(fresh).slice(0,n).map(w=>w.id);
+  if(S.plans[TODAY]){
+    const p=S.plans[TODAY].filter(byId);
+    if(p.length>=n||!words.some(w=>!S.prog[w.hz]))return p;
+  }
+  const cur=(S.plans[TODAY]||[]).filter(byId);
+  const due=words.filter(w=>{const p=S.prog[w.hz];return p&&p.st!=='m'&&p.due<=TODAY&&!cur.includes(w.hz)})
+    .sort((a,b)=>S.prog[a.hz].due.localeCompare(S.prog[b.hz].due));
+  const fresh=words.filter(w=>!S.prog[w.hz]);
+  const pick=cur.concat(due,fresh).slice(0,n).map(w=>typeof w==='string'?w:w.hz);
   pick.forEach(id=>{if(!S.prog[id])S.prog[id]={st:'l',due:TODAY,mark:''}});
+  const changed=JSON.stringify(pick)!==JSON.stringify(S.plans[TODAY]);
   S.plans[TODAY]=pick;
-  // старые планы не нужны
-  Object.keys(S.plans).forEach(k=>{if(k<addDays(TODAY,-14))delete S.plans[k]});
-  save();return pick;
+  Object.keys(S.plans).forEach(k=>{if(k<addDays(TODAY,-10))delete S.plans[k]});
+  if(changed)save();
+  return pick;
 }
 
 function mark(id,kind){
   const p=S.prog[id];if(!p)return;
-  if(p.mark===kind&&p.markDay===TODAY){p.mark='';p.st='l';p.due=TODAY;}
-  else{
-    p.mark=kind;p.markDay=TODAY;
-    if(kind==='m'){p.st='m';}
-    else{p.st='l';p.due=addDays(TODAY,kind==='d2'?2:7);}
+  if(p.mark===kind&&p.markDay===TODAY){p.mark='';p.st='l';p.due=TODAY}
+  else{p.mark=kind;p.markDay=TODAY;if(kind==='m')p.st='m';else{p.st='l';p.due=addDays(TODAY,kind==='d2'?2:7)}}
+  save();render();
+}
+
+// ---- проверка ответа ----
+const strip=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+function lev(a,b){const A=[...a],B=[...b];let prev=Array.from({length:B.length+1},(_,i)=>i);for(let i=1;i<=A.length;i++){const cur=[i];for(let j=1;j<=B.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(A[i-1]===B[j-1]?0:1));prev=cur}return prev[B.length]}
+const sim=(a,b)=>{a=strip(a);b=strip(b);if(!a||!b)return 0;return 1-lev(a,b)/Math.max([...a].length,[...b].length)};
+const results={};
+function examplesOf(w){
+  const g=GEN[w.hz]||[];
+  const base=(w.ex||[]).map(e=>({z:e[0],p:e[1],r:e[2],src:'из текста'}));
+  const gen=g.map(e=>({z:e[0],p:e[1],r:e[2],src:''}));
+  return (gen.length?gen.concat(base.slice(0,1)):base).slice(0,3);
+}
+function pass(id,i,pct,how){
+  const p=S.prog[id];p.st='m';p.mark='m';p.markDay=TODAY;
+  results[id+'#'+i]={ok:true,html:'Совпадение '+pct+'%'+(how?' ('+esc(how)+')':'')+' — слово пройдено ✓'};
+  save();render();
+}
+async function check(id,i,val){
+  const w=byId(id),e=examplesOf(w)[i];
+  const score=Math.max(sim(val,e.z),sim(val,e.p||''));
+  const pct=Math.round(score*100);
+  S.prog[id].tries=(S.prog[id].tries||0)+1;
+  const right='<br>Образец: <span class="zh">'+esc(e.z)+'</span> · '+esc(e.p);
+  if(score>=0.7){pass(id,i,pct);return}
+  if(!sample){results[id+'#'+i]={ok:false,html:'Совпадение '+pct+'%. Нужно 70%, попробуйте ещё'+right};save();render();return}
+  results[id+'#'+i]={wait:true,html:'Совпадение '+pct+'%. Claude проверяет смысл…'};render();
+  try{
+    const r=await sample.json('Ты строгий, но доброжелательный преподаватель китайского. Ученик (уровень HSK4) переводит с русского на китайский.\nРусская фраза: '+e.r+'\nОбразец перевода: '+e.z+'\nОтвет ученика: '+val+'\nОтвет может быть иероглифами или пиньинем без тонов. Оцени, насколько ответ ученика верно передаёт смысл и грамматику (0–100). Другой правильный вариант перевода засчитывай высоко. Ответь только JSON: {"score": число, "comment": "одно короткое предложение по-русски: что верно или где ошибка"}',{modelTier:'quick'});
+    const sc=Math.max(0,Math.min(100,Math.round(+r.score||0)));
+    if(sc>=70){pass(id,i,sc,'Claude: '+(r.comment||'верно'));return}
+    results[id+'#'+i]={ok:false,html:'Оценка Claude: '+sc+'%. '+esc(r.comment||'')+right};
+  }catch(err){
+    results[id+'#'+i]={ok:false,html:'Совпадение '+pct+'%. Нужно 70%, попробуйте ещё'+right};
   }
   save();render();
 }
 
-// ===== проверка ответа =====
-const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ü/g,'v').replace(/[^\p{L}\p{N}]/gu,'');
-function lev(a,b){const A=[...a],B=[...b];let prev=Array.from({length:B.length+1},(_,i)=>i);for(let i=1;i<=A.length;i++){const cur=[i];for(let j=1;j<=B.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(A[i-1]===B[j-1]?0:1));prev=cur}return prev[B.length]}
-const sim=(a,b)=>{a=strip(a);b=strip(b);if(!a||!b)return 0;return 1-lev(a,b)/Math.max([...a].length,[...b].length)};
-function check(id,i,val){
-  const w=byId(id),e=w.ex[i];
-  const score=Math.max(sim(val,e[0]),sim(val,e[1]||''));
-  const pct=Math.round(score*100);
-  const p=S.prog[id];
-  p.tries=(p.tries||0)+1;
-  const ok=score>=0.7;
-  if(ok){p.st='m';p.mark='m';p.markDay=TODAY;}
-  save();
-  render();
-  const r=$('r-'+cssId(id)+'-'+i);
-  if(r){r.className='res '+(ok?'ok':'bad');
-    r.innerHTML=(ok?'Совпадение '+pct+'% — слово пройдено ✓':'Совпадение '+pct+'%. Нужно 70%. Попробуйте ещё')+'<br>Правильно: <span class="zh">'+esc(e[0])+'</span> · '+esc(e[1]||'');}
+// ---- примеры от Claude ----
+let genBusy=false;
+async function genExamples(words,force){
+  if(!sample||genBusy)return;
+  const need=words.filter(w=>force||!GEN[w.hz]);
+  if(!need.length)return;
+  genBusy=true;render();
+  try{
+    const list=need.map(w=>w.hz+' ('+(w.py||'?')+') — '+(w.ru||'?')).join('\n');
+    const r=await sample.json('Составь учебные примеры для изучающего китайский язык (уровень HSK4, родной язык русский).\nДля каждого слова дай 3 коротких естественных предложения (6–14 иероглифов), где слово используется в указанном значении. Лексика не сложнее HSK4.\nЕсли пиньинь или перевод слова неизвестны (знак ?), укажи их.\nСлова:\n'+list+'\nОтветь только JSON: {"words":[{"hz":"слово","py":"пиньинь слова с тонами","ru":"краткий перевод","ex":[["предложение","пиньинь с тонами","перевод на русский"]]}]}',{modelTier:'default'});
+    for(const item of (r.words||[])){
+      const w=need.find(x=>x.hz===item.hz);if(!w||!Array.isArray(item.ex))continue;
+      const ex=item.ex.filter(e=>Array.isArray(e)&&e[0]&&e[2]).slice(0,3).map(e=>[String(e[0]),String(e[1]||''),String(e[2])]);
+      if(!ex.length)continue;
+      GEN[w.hz]=ex;
+      const isMine=MINE.find(m=>m.hz===w.hz);
+      if(db){
+        try{await db.doc('examples/'+key(w.hz)).set({hz:w.hz,ex})}catch(e){}
+        if(isMine&&(!isMine.py||!isMine.ru)&&isMine.id){
+          try{await db.doc('mywords/'+isMine.id).update({py:isMine.py||String(item.py||''),ru:isMine.ru||String(item.ru||''),ex})}catch(e){}
+        }
+      }
+      if(isMine){if(!isMine.py)isMine.py=String(item.py||'');if(!isMine.ru)isMine.ru=String(item.ru||'');isMine.ex=ex}
+    }
+  }catch(e){}
+  genBusy=false;render();
 }
-const cssId=s=>[...s].map(c=>c.codePointAt(0).toString(36)).join('_');
 
 function render(){
+  reindex();
   const words=allWords(),ids=plan();
   let m=0,l=0,n=0;
-  $('cells').innerHTML=words.map(w=>{const p=S.prog[w.id];const c=!p?'':p.st==='m'?'m':ids.includes(w.id)?'t':'l';if(!p)n++;else if(p.st==='m')m++;else l++;return '<i class="'+c+'" title="'+esc(w.hz+' — '+w.ru)+'"></i>'}).join('');
+  $('cells').innerHTML=words.map(w=>{const p=S.prog[w.hz];const c=!p?'':p.st==='m'?'m':ids.includes(w.hz)?'t':'l';if(!p)n++;else if(p.st==='m')m++;else l++;return '<i class="'+c+'" title="'+esc(w.hz+' — '+w.ru)+'"></i>'}).join('');
   $('sM').textContent=m;$('sL').textContent=l;$('sN').textContent=n;
-  const d=new Date();
-  $('today').textContent='Сегодня, '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  $('sub').textContent=BOOK.length+' слов HSK4 · '+MINE.length+' своих · '+(S.perDay||5)+' в день';
+  $('mineN').textContent=MINE.length?String(MINE.length):'';
+  $('today').textContent='Сегодня, '+new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
   const open=ids.filter(id=>{const p=S.prog[id];return !(p.mark&&p.markDay===TODAY)}).length;
   $('left').textContent=ids.length?(open?'осталось отметить: '+open:'всё отмечено ✓'):'';
-  $('sub').textContent=words.length+' слов в материалах · '+(S.perDay||5)+' в день';
-  if(!ids.length){$('list').innerHTML='<div class="empty">На сегодня слов нет. Все слова пройдены или ждут повторения. Добавьте новые материалы ниже.</div>';return}
+  renderMine();
+  if(!words.length)return;
+  if(!ids.length){$('list').innerHTML='<div class="empty">На сегодня слов нет: всё пройдено или ждёт повторения. Добавьте новые слова во вкладке «Мои слова».</div>';return}
   $('list').innerHTML=ids.map(id=>{
-    const w=byId(id),p=S.prog[id],cid=cssId(id),len=[...w.hz].length;
+    const w=byId(id),p=S.prog[id],cid=key(id),len=[...w.hz].length;
     const on=k=>p.mark===k&&p.markDay===TODAY?' on':'';
-    const st=p.st==='m'?'<span class="tag m">пройдено</span>':p.tries?'<span class="tag l">повторение</span>':'<span class="tag">новое</span>';
+    const st=p.st==='m'?'<span class="tag m">пройдено</span>':p.tries||p.markDay?'<span class="tag l">повторение</span>':'<span class="tag">новое</span>';
+    const src=w.mine?'<span class="tag u">моё слово</span>':'<span class="tag">'+esc(w.src||'')+'</span>';
+    const exs=examplesOf(w);
     return '<article class="card'+(p.st==='m'?' done':'')+'">'+
      '<div class="head"><div class="tzg'+(len>=4?' xl':len>=2?' long':'')+'"><span class="zh">'+esc(w.hz)+'</span></div>'+
-     '<div><div class="py">'+esc(w.py)+'</div><div class="ru">'+esc(w.ru)+'</div>'+st+'</div></div>'+
-     '<ul class="ex">'+w.ex.map((e,i)=>'<li><div class="q">'+esc(e[2])+'</div>'+
+     '<div><div class="py">'+esc(w.py||'…')+'</div><div class="ru">'+esc(w.ru||'перевод появится после ответа Claude')+'</div>'+st+src+'</div></div>'+
+     '<ul class="ex">'+exs.map((e,i)=>{const r=results[id+'#'+i];return '<li><div class="q">'+esc(e.r)+(e.src?'<small>'+e.src+'</small>':'')+'</div>'+
        '<form class="try" data-id="'+esc(id)+'" data-i="'+i+'"><input id="in-'+cid+'-'+i+'" autocomplete="off" lang="zh" placeholder="Напишите по-китайски"><button class="pri">Проверить</button></form>'+
-       '<div class="res" id="r-'+cid+'-'+i+'"></div>'+
-       '<button class="reveal" data-show="'+cid+'-'+i+'">Показать ответ</button><div class="ans" id="a-'+cid+'-'+i+'" hidden><span class="zh">'+esc(e[0])+'</span><br>'+esc(e[1]||'')+'</div></li>').join('')+'</ul>'+
+       (r?'<div class="res '+(r.wait?'wait':r.ok?'ok':'bad')+'">'+r.html+'</div>':'')+
+       '<details class="ans-d"><summary class="note" style="font-size:14px;font-weight:500">Показать ответ</summary><div class="ans"><span class="zh">'+esc(e.z)+'</span><br>'+esc(e.p)+'</div></details></li>'}).join('')+
+       (exs.length?'':'<li class="note">Примеры скоро появятся</li>')+'</ul>'+
+     (sample?'<button class="small" data-gen="'+esc(id)+'"'+(genBusy?' disabled':'')+'>'+(genBusy?'Claude пишет примеры…':'Другие примеры')+'</button>':'')+
      '<div class="marks">'+
        '<button class="m'+on('m')+'" data-mark="m" data-id="'+esc(id)+'"><span class="box">'+(on('m')?'✓':'')+'</span>Пройдено</button>'+
        '<button class="d2'+on('d2')+'" data-mark="d2" data-id="'+esc(id)+'"><span class="box">'+(on('d2')?'✓':'')+'</span>Через 2 дня</button>'+
@@ -223,31 +308,85 @@ function render(){
   }).join('');
 }
 
-$('list').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const v=f.querySelector('input').value.trim();if(v)check(f.dataset.id,+f.dataset.i,v)});
-$('list').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.mark){mark(b.dataset.id,b.dataset.mark)}
-  else if(b.dataset.show){const a=$('a-'+b.dataset.show);a.hidden=!a.hidden;b.textContent=a.hidden?'Показать ответ':'Скрыть ответ'}
+function renderMine(){
+  $('mineInfo').textContent=MINE.length?MINE.length+' слов':'';
+  $('mineList').innerHTML=MINE.length?MINE.slice().reverse().map(w=>{const p=S.prog[w.hz];const st=!p?'ждёт очереди':p.st==='m'?'пройдено':'в работе';
+    return '<li><span class="h zh">'+esc(w.hz)+'</span><span class="t">'+esc(w.py||'…')+' — '+esc(w.ru||'…')+'<small>'+st+'</small></span>'+(w.id&&db?'<button class="small" data-del="'+esc(w.id)+'">Удалить</button>':'<span></span>')+'</li>'}).join(''):'<li class="note">Пока пусто. Добавьте первое слово выше.</li>';
+}
+
+// ---- добавление своих слов ----
+const LSM='zh-mine-v1';
+function saveMineLocal(){try{localStorage.setItem(LSM,JSON.stringify(MINE.filter(w=>!w.id)))}catch(e){}}
+async function addWords(items){
+  const have=new Set(MINE.map(w=>w.hz));let added=[];
+  for(const it of items){
+    const hz=it.hz.trim();if(!hz||have.has(hz))continue;have.add(hz);
+    const w={hz,py:it.py||'',ru:it.ru||'',ex:[],mine:true,added:Date.now()};
+    if(db){try{const ref=await db.collection('mywords').add({hz,py:w.py,ru:w.ru,ex:[],added:w.added});w.id=ref.id}catch(e){}}
+    MINE.push(w);added.push(w);
+    const b=BOOK.find(x=>x.hz===hz);if(b&&!w.ru){w.py=b.py;w.ru=b.ru;w.ex=b.ex}
+  }
+  if(!db)saveMineLocal();
+  render();
+  if(added.length)genExamples(added.slice(0,8));
+  return added.length;
+}
+$('addForm').addEventListener('submit',async e=>{e.preventDefault();
+  const n=await addWords([{hz:$('fHz').value,py:$('fPy').value.trim(),ru:$('fRu').value.trim()}]);
+  $('addMsg').textContent=n?'Добавлено ✓'+(sample?' Claude дописывает перевод и примеры…':''):'Такое слово уже есть';
+  if(n){$('fHz').value='';$('fPy').value='';$('fRu').value=''}
 });
-
-$('impBtn').onclick=()=>{
-  const blocks=$('imp').value.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);
-  const have=new Set(allWords().map(w=>w.id));let added=0;
-  blocks.forEach(b=>{
-    const lines=b.split('\n').map(x=>x.split('|').map(s=>s.trim()));
-    const [h,...ex]=lines;if(!h[0]||have.has(h[0]))return;
-    S.custom.push({hz:h[0],py:h[1]||'',ru:h[2]||'',ex:ex.filter(x=>x[0]).map(x=>[x[0],x[1]||'',x[2]||''])});
-    have.add(h[0]);added++;
-  });
-  save();$('impMsg').textContent=added?'Добавлено слов: '+added:'Новых слов не найдено';$('imp').value='';render();
+$('bulkBtn').onclick=async()=>{
+  const items=$('bulk').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(a=>({hz:a[0],py:a[1]||'',ru:a[2]||''}));
+  const n=await addWords(items);$('bulkMsg').textContent=n?'Добавлено слов: '+n:'Новых слов не найдено';if(n)$('bulk').value='';
 };
-$('perDay').value=S.perDay||5;
-$('perDay').onchange=e=>{S.perDay=Math.max(1,Math.min(30,+e.target.value||5));delete S.plans[TODAY];save();render()};
-$('bakShow').onclick=()=>{$('bak').value=JSON.stringify(S);$('bakMsg').textContent='Скопируйте текст'};
-$('bakLoad').onclick=()=>{try{const o=JSON.parse($('bak').value);if(!o.prog)throw 0;S=Object.assign({prog:{},plans:{},custom:[],perDay:5},o);save();render();$('bakMsg').textContent='Восстановлено ✓'}catch(e){$('bakMsg').textContent='Не получилось прочитать копию'}};
-let armed=false;
-$('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Точно сбросить?';setTimeout(()=>{armed=false;e.target.textContent='Сбросить всё'},4000);return}S={prog:{},plans:{},custom:[],perDay:5};save();render();e.target.textContent='Сбросить всё';armed=false};
+$('mineList').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(b.dataset.armed){try{await db.doc('mywords/'+b.dataset.del).delete()}catch(err){}MINE=MINE.filter(w=>w.id!==b.dataset.del);render()}
+  else{b.dataset.armed='1';b.textContent='Точно?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Удалить'}},4000)}});
 
-render();
+// ---- события ----
+$('list').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const v=f.querySelector('input').value.trim();if(v)check(f.dataset.id,+f.dataset.i,v)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mark)mark(b.dataset.id,b.dataset.mark);
+  else if(b.dataset.gen)genExamples([byId(b.dataset.gen)],true);
+});
+const tab=t=>{$('tabToday').setAttribute('aria-selected',t==='today');$('tabMine').setAttribute('aria-selected',t==='mine');$('pToday').hidden=t!=='today';$('pMine').hidden=t!=='mine';if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)};
+$('tabToday').onclick=()=>tab('today');$('tabMine').onclick=()=>tab('mine');
+if(location.hash==='#mine')tab('mine');
+$('perDay').value=S.perDay||5;
+$('perDay').onchange=e=>{S.perDay=Math.max(1,Math.min(30,+e.target.value||5));save();render()};
+$('reset').onclick=e=>{const b=e.target;if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Точно сбросить весь прогресс?';setTimeout(()=>{delete b.dataset.armed;b.textContent='Сбросить прогресс'},4000);return}
+  S={prog:{},plans:{},perDay:S.perDay};save();render();delete b.dataset.armed;b.textContent='Сбросить прогресс';$('resetMsg').textContent='Прогресс сброшен'};
+
+// ---- загрузка ----
+try{const r=localStorage.getItem(LSM);if(r)MINE=JSON.parse(r).map(w=>({...w,mine:true}))}catch(e){}
+fetch('words.json').then(r=>r.json()).then(d=>{BOOK=d;render()}).catch(()=>{$('list').innerHTML='<div class="empty">Не удалось загрузить слова учебника.</div>'});
+
+(async()=>{
+  if(!window.claude?.use)return;
+  const [d,u,s]=await Promise.all([claude.use('db').catch(()=>null),claude.use('user').catch(()=>null),claude.use('sample').catch(()=>null)]);
+  sample=s||null;
+  if(d&&u){
+    try{
+      uid=await u.id();db=d;
+      stateRef=db.doc('data/users/'+uid+'/state');
+      const snap=await stateRef.get();
+      if(snap.exists){const o=snap.data();S.prog=o.prog||{};S.plans=o.plans||{};S.perDay=o.perDay||5;$('perDay').value=S.perDay;$('sync').textContent='Прогресс загружен из облака ✓'}
+      else{save()}
+      const local=MINE.filter(w=>!w.id);MINE=[];
+      db.collection('mywords').orderBy('added').onSnapshot(q=>{
+        const keepLocal=MINE.filter(w=>!w.id);
+        MINE=q.docs.map(x=>{const v=x.data();return {id:x.id,hz:String(v.hz||''),py:String(v.py||''),ru:String(v.ru||''),ex:Array.isArray(v.ex)?v.ex:[],mine:true}}).filter(w=>w.hz).concat(keepLocal);
+        MINE.forEach(w=>{if(w.ex.length&&!GEN[w.hz])GEN[w.hz]=w.ex});
+        render();
+      },()=>{});
+      if(local.length){await addWords(local);try{localStorage.removeItem(LSM)}catch(e){}}
+      db.collection('examples').onSnapshot(q=>{q.docs.forEach(x=>{const v=x.data();if(v.hz&&Array.isArray(v.ex))GEN[String(v.hz)]=v.ex});render()},()=>{});
+    }catch(e){db=null;stateRef=null;$('sync').textContent='Облако недоступно, прогресс сохраняется в браузере'}
+  }
+  render();
+  // примеры для сегодняшних слов: один запрос в день
+  setTimeout(()=>{const ids=plan();const ws=ids.map(byId).filter(w=>w&&!GEN[w.hz]);if(ws.length&&sample)genExamples(ws)},1500);
+})();
 }
 </script>
