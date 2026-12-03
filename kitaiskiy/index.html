@@ -57,6 +57,8 @@ input:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent
 .try input{flex:1}
 button{font:500 15px Onest,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
 button:hover{border-color:var(--ink)}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:50;max-width:calc(100% - 32px);text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 button:active{transform:translateY(1px)}
 button:disabled{opacity:.5;cursor:default}
 button.pri{background:var(--red);border-color:var(--red);color:#fff}
@@ -91,6 +93,7 @@ label.n input{width:76px}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 
+<div class="toast" id="toast" role="status" hidden></div>
 <div class="wrap">
   <h1>Китайский каждый день</h1>
   <p class="sub" id="sub">HSK4 и ваши слова · 5 в день</p>
@@ -200,11 +203,16 @@ function plan(){
   return pick;
 }
 
+let toastT=0;
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2500)}
 function mark(id,kind){
   const p=S.prog[id];if(!p)return;
-  if(p.mark===kind&&p.markDay===TODAY){p.mark='';p.st='l';p.due=TODAY}
-  else{p.mark=kind;p.markDay=TODAY;if(kind==='m')p.st='m';else{p.st='l';p.due=addDays(TODAY,kind==='d2'?2:7)}}
-  save();render();
+  const nice=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})};
+  const msg=()=>kind==='m'?id+' — пройдено ✓ больше не появится':id+' — вернётся '+nice(p.due);
+  // повторное нажатие той же кнопки ничего не снимает (двойной тап на телефоне раньше снимал отметку)
+  if(p.mark===kind&&p.markDay===TODAY){toast(msg());return}
+  p.mark=kind;p.markDay=TODAY;if(kind==='m')p.st='m';else{p.st='l';p.due=addDays(TODAY,kind==='d2'?2:7)}
+  save();render();toast(msg());
 }
 
 // ---- проверка ответа ----
@@ -381,7 +389,7 @@ fetch('words.json').then(r=>r.json()).then(d=>{BOOK=d;render()}).catch(()=>{$('l
         render();
       },()=>{});
       if(local.length){await addWords(local);try{localStorage.removeItem(LSM)}catch(e){}}
-      db.collection('examples').onSnapshot(q=>{q.docs.forEach(x=>{const v=x.data();if(v.hz&&Array.isArray(v.ex))GEN[String(v.hz)]=v.ex});render()},()=>{});
+      db.collection('examples').onSnapshot(q=>{let ch=false;q.docs.forEach(x=>{const v=x.data();if(v.hz&&Array.isArray(v.ex)){const k=String(v.hz);if(JSON.stringify(GEN[k])!==JSON.stringify(v.ex)){GEN[k]=v.ex;ch=true}}});if(ch)render()},()=>{});
     }catch(e){db=null;stateRef=null;$('sync').textContent='Облако недоступно, прогресс сохраняется в браузере'}
   }
   render();
