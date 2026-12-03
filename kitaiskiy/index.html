@@ -1,0 +1,253 @@
+<title>Китайский каждый день</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and focused
+   IDEA a 田字格 practice notebook: each word sits in a red-ruled character box, like a school copybook
+   PICTURE the large hanzi in its tianzige box on each card, plus a progress grid of every word as a cell
+   COLOUR pure white paper, ink #16130f, cinnabar red #c8251d, jade #127a5c for "learned", soft grid red
+   TYPE Noto Serif SC for hanzi, Onest for Russian text
+   LAYOUT phone: header with grid, then 5 cards stacked; laptop: same single column up to 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#16130f,#efe9e2);--mute:light-dark(#6c645c,#a39a90);--red:light-dark(#c8251d,#ff6a5c);--grid:light-dark(#f0b8b3,#5a2622);--jade:light-dark(#127a5c,#4fd1a5);--amber:light-dark(#b86a00,#f0b04a);--card:light-dark(#ffffff,#1b1917);--line:light-dark(#e6e0d9,#2e2a27);--soft:light-dark(#fbf4f3,#1f1716)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:24px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.zh{font-family:"Noto Serif SC","Songti SC",serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.j b{color:var(--jade)}.stat.a b{color:var(--amber)}.stat.r b{color:var(--red)}
+.cells{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0 22px}
+.cells i{width:14px;height:14px;border-radius:3px;background:var(--line)}
+.cells i.m{background:var(--jade)}.cells i.l{background:var(--amber)}.cells i.t{background:var(--red)}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.bar h2{font-size:22px;margin:0}
+.bar small{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.card.done{border-color:var(--jade)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.tzg{width:96px;height:96px;border:2px solid var(--red);position:relative;display:grid;place-items:center;background:var(--soft)}
+.tzg::before,.tzg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat}
+.tzg span{position:relative;z-index:1;font-size:52px;line-height:1;font-weight:700}
+.tzg.long span{font-size:34px}.tzg.xl span{font-size:24px}
+.py{font-size:20px;color:var(--red);font-weight:500}
+.ru{font-size:18px;font-weight:700;line-height:1.25}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;margin-top:4px;border:1px solid var(--line);color:var(--mute)}
+.tag.m{color:var(--jade);border-color:var(--jade)}.tag.l{color:var(--amber);border-color:var(--amber)}
+.ex{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}
+.ex li{padding:12px 0;border-bottom:1px solid var(--line)}
+.ex .q{font-weight:500}
+.ex .ans{margin-top:6px;font-size:15px;color:var(--mute)}
+.ex .ans .zh{font-size:19px;color:var(--ink)}
+.try{display:flex;gap:8px;margin-top:8px}
+.try input{flex:1;font:16px Onest,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.try input:focus{outline:2px solid var(--red);border-color:transparent}
+button{font:500 15px Onest,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.res{margin-top:8px;font-size:15px}
+.res.ok{color:var(--jade)}.res.bad{color:var(--red)}
+.res .zh{font-size:18px}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.marks button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;padding:8px 6px;line-height:1.2}
+.marks .box{width:20px;height:20px;flex:none;border:2px solid currentColor;border-radius:5px;display:grid;place-items:center;font-size:14px;font-weight:700}
+.marks button.on{color:#fff}
+.marks button.on.m{background:var(--jade);border-color:var(--jade)}
+.marks button.on.d2{background:var(--amber);border-color:var(--amber)}
+.marks button.on.w{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.reveal{font-size:14px;padding:6px 10px;min-height:36px;margin-top:6px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+textarea{width:100%;min-height:150px;font:14px/1.5 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.note{font-size:14px;color:var(--mute)}
+label.n{display:flex;gap:8px;align-items:center}
+label.n input{width:70px;font:16px Onest;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+@media(max-width:480px){.head{grid-template-columns:auto minmax(0,1fr);gap:12px}.tzg{width:80px;height:80px}.tzg span{font-size:44px}.marks button{flex-direction:column;font-size:13px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+
+<div class="wrap">
+  <h1>Китайский каждый день</h1>
+  <p class="sub" id="sub">5 слов в день, повторение по галочкам</p>
+
+  <div class="stats">
+    <div class="stat j"><b id="sM">0</b><span>пройдено</span></div>
+    <div class="stat a"><b id="sL">0</b><span>на повторении</span></div>
+    <div class="stat"><b id="sN">0</b><span>новых впереди</span></div>
+  </div>
+  <div class="cells" id="cells" aria-label="Карта всех слов"></div>
+
+  <div class="bar"><h2 id="today">Сегодня</h2><small id="left"></small></div>
+  <div id="list"></div>
+
+  <details>
+    <summary>Как это работает</summary>
+    <p>Каждый день — до 5 слов. Под словом три галочки:</p>
+    <p><b style="color:var(--jade)">✓ Пройдено</b> — слово больше не появится.<br>
+    <b style="color:var(--amber)">✓ Через 2 дня</b> — вернётся через 2 дня.<br>
+    <b>✓ Через неделю</b> — вернётся через 7 дней.<br>
+    Если ничего не отметить, слово будет появляться каждый день, пока не нажмёте «Пройдено».</p>
+    <p>Под словом — примеры на русском. Напишите перевод на китайском (иероглифами или пиньинем, тоны можно не ставить). Если совпадение 70% и выше — слово автоматически считается пройденным.</p>
+  </details>
+
+  <details>
+    <summary>Мои материалы</summary>
+    <p class="note">Каждое слово — блок, разделённый пустой строкой. Первая строка: <span class="zh">汉字</span> | pinyin | перевод. Следующие строки — примеры: <span class="zh">句子</span> | pinyin | перевод.</p>
+    <textarea id="imp" placeholder="学习 | xuéxí | учиться&#10;我在学习中文。 | Wǒ zài xuéxí zhōngwén. | Я изучаю китайский язык."></textarea>
+    <div class="row"><button class="pri" id="impBtn">Добавить слова</button><span class="note" id="impMsg"></span></div>
+    <div class="row"><label class="n">Слов в день <input type="number" id="perDay" min="1" max="30" value="5"></label></div>
+  </details>
+
+  <details>
+    <summary>Резервная копия прогресса</summary>
+    <p class="note">Прогресс хранится в этом браузере. Скопируйте текст ниже, чтобы перенести его на другое устройство, или вставьте сохранённый и нажмите «Восстановить».</p>
+    <textarea id="bak"></textarea>
+    <div class="row"><button id="bakShow">Показать копию</button><button id="bakLoad">Восстановить</button><button id="reset">Сбросить всё</button><span class="note" id="bakMsg"></span></div>
+  </details>
+</div>
+
+<script>
+{
+// ===== СЛОВА: сюда добавляются материалы (hz | py | ru, примеры) =====
+const BASE = [
+ {hz:"你好",py:"nǐ hǎo",ru:"здравствуйте",ex:[["你好，我叫安娜。","Nǐ hǎo, wǒ jiào Ānnà.","Здравствуйте, меня зовут Анна."],["老师，你好！","Lǎoshī, nǐ hǎo!","Здравствуйте, учитель!"]]},
+ {hz:"谢谢",py:"xièxie",ru:"спасибо",ex:[["谢谢你！","Xièxie nǐ!","Спасибо тебе!"],["谢谢，不用了。","Xièxie, bú yòng le.","Спасибо, не нужно."]]},
+ {hz:"学习",py:"xuéxí",ru:"учиться, изучать",ex:[["我学习中文。","Wǒ xuéxí zhōngwén.","Я изучаю китайский."],["他每天学习。","Tā měitiān xuéxí.","Он учится каждый день."],["学习很重要。","Xuéxí hěn zhòngyào.","Учёба очень важна."]]},
+ {hz:"朋友",py:"péngyou",ru:"друг",ex:[["他是我的朋友。","Tā shì wǒ de péngyou.","Он мой друг."],["我有很多朋友。","Wǒ yǒu hěn duō péngyou.","У меня много друзей."]]},
+ {hz:"喜欢",py:"xǐhuan",ru:"нравиться, любить",ex:[["我喜欢喝茶。","Wǒ xǐhuan hē chá.","Я люблю пить чай."],["你喜欢中国吗？","Nǐ xǐhuan Zhōngguó ma?","Тебе нравится Китай?"]]},
+ {hz:"吃饭",py:"chī fàn",ru:"есть, кушать",ex:[["我们去吃饭吧。","Wǒmen qù chī fàn ba.","Пойдём поедим."],["你吃饭了吗？","Nǐ chī fàn le ma?","Ты поел?"]]},
+ {hz:"今天",py:"jīntiān",ru:"сегодня",ex:[["今天很热。","Jīntiān hěn rè.","Сегодня очень жарко."],["今天星期一。","Jīntiān xīngqī yī.","Сегодня понедельник."]]},
+ {hz:"工作",py:"gōngzuò",ru:"работа, работать",ex:[["我在银行工作。","Wǒ zài yínháng gōngzuò.","Я работаю в банке."],["你的工作忙吗？","Nǐ de gōngzuò máng ma?","Твоя работа загружена?"]]},
+ {hz:"多少钱",py:"duōshao qián",ru:"сколько стоит",ex:[["这个多少钱？","Zhège duōshao qián?","Сколько это стоит?"],["苹果多少钱一斤？","Píngguǒ duōshao qián yì jīn?","Сколько стоят яблоки за цзинь?"]]},
+ {hz:"明天",py:"míngtiān",ru:"завтра",ex:[["明天见！","Míngtiān jiàn!","До завтра!"],["明天我去北京。","Míngtiān wǒ qù Běijīng.","Завтра я еду в Пекин."]]},
+ {hz:"水",py:"shuǐ",ru:"вода",ex:[["我想喝水。","Wǒ xiǎng hē shuǐ.","Я хочу пить воду."],["请给我一杯水。","Qǐng gěi wǒ yì bēi shuǐ.","Дайте мне, пожалуйста, стакан воды."]]},
+ {hz:"家",py:"jiā",ru:"дом, семья",ex:[["我回家了。","Wǒ huí jiā le.","Я вернулся домой."],["你家有几口人？","Nǐ jiā yǒu jǐ kǒu rén?","Сколько человек в твоей семье?"]]}
+];
+
+const KEY='zh-daily-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ds(new Date(y,m-1,d+n))};
+const TODAY=ds(new Date());
+
+let S={prog:{},plans:{},custom:[],perDay:5};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const allWords=()=>BASE.concat(S.custom).map(w=>({...w,id:w.hz}));
+const byId=id=>allWords().find(w=>w.id===id);
+
+function plan(){
+  if(S.plans[TODAY]) return S.plans[TODAY].filter(byId);
+  const words=allWords(),n=S.perDay||5;
+  const due=words.filter(w=>{const p=S.prog[w.id];return p&&p.st!=='m'&&p.due<=TODAY})
+    .sort((a,b)=>S.prog[a.id].due.localeCompare(S.prog[b.id].due));
+  const fresh=words.filter(w=>!S.prog[w.id]);
+  const pick=due.concat(fresh).slice(0,n).map(w=>w.id);
+  pick.forEach(id=>{if(!S.prog[id])S.prog[id]={st:'l',due:TODAY,mark:''}});
+  S.plans[TODAY]=pick;
+  // старые планы не нужны
+  Object.keys(S.plans).forEach(k=>{if(k<addDays(TODAY,-14))delete S.plans[k]});
+  save();return pick;
+}
+
+function mark(id,kind){
+  const p=S.prog[id];if(!p)return;
+  if(p.mark===kind&&p.markDay===TODAY){p.mark='';p.st='l';p.due=TODAY;}
+  else{
+    p.mark=kind;p.markDay=TODAY;
+    if(kind==='m'){p.st='m';}
+    else{p.st='l';p.due=addDays(TODAY,kind==='d2'?2:7);}
+  }
+  save();render();
+}
+
+// ===== проверка ответа =====
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ü/g,'v').replace(/[^\p{L}\p{N}]/gu,'');
+function lev(a,b){const A=[...a],B=[...b];let prev=Array.from({length:B.length+1},(_,i)=>i);for(let i=1;i<=A.length;i++){const cur=[i];for(let j=1;j<=B.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(A[i-1]===B[j-1]?0:1));prev=cur}return prev[B.length]}
+const sim=(a,b)=>{a=strip(a);b=strip(b);if(!a||!b)return 0;return 1-lev(a,b)/Math.max([...a].length,[...b].length)};
+function check(id,i,val){
+  const w=byId(id),e=w.ex[i];
+  const score=Math.max(sim(val,e[0]),sim(val,e[1]||''));
+  const pct=Math.round(score*100);
+  const p=S.prog[id];
+  p.tries=(p.tries||0)+1;
+  const ok=score>=0.7;
+  if(ok){p.st='m';p.mark='m';p.markDay=TODAY;}
+  save();
+  render();
+  const r=$('r-'+cssId(id)+'-'+i);
+  if(r){r.className='res '+(ok?'ok':'bad');
+    r.innerHTML=(ok?'Совпадение '+pct+'% — слово пройдено ✓':'Совпадение '+pct+'%. Нужно 70%. Попробуйте ещё')+'<br>Правильно: <span class="zh">'+esc(e[0])+'</span> · '+esc(e[1]||'');}
+}
+const cssId=s=>[...s].map(c=>c.codePointAt(0).toString(36)).join('_');
+
+function render(){
+  const words=allWords(),ids=plan();
+  let m=0,l=0,n=0;
+  $('cells').innerHTML=words.map(w=>{const p=S.prog[w.id];const c=!p?'':p.st==='m'?'m':ids.includes(w.id)?'t':'l';if(!p)n++;else if(p.st==='m')m++;else l++;return '<i class="'+c+'" title="'+esc(w.hz+' — '+w.ru)+'"></i>'}).join('');
+  $('sM').textContent=m;$('sL').textContent=l;$('sN').textContent=n;
+  const d=new Date();
+  $('today').textContent='Сегодня, '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  const open=ids.filter(id=>{const p=S.prog[id];return !(p.mark&&p.markDay===TODAY)}).length;
+  $('left').textContent=ids.length?(open?'осталось отметить: '+open:'всё отмечено ✓'):'';
+  $('sub').textContent=words.length+' слов в материалах · '+(S.perDay||5)+' в день';
+  if(!ids.length){$('list').innerHTML='<div class="empty">На сегодня слов нет. Все слова пройдены или ждут повторения. Добавьте новые материалы ниже.</div>';return}
+  $('list').innerHTML=ids.map(id=>{
+    const w=byId(id),p=S.prog[id],cid=cssId(id),len=[...w.hz].length;
+    const on=k=>p.mark===k&&p.markDay===TODAY?' on':'';
+    const st=p.st==='m'?'<span class="tag m">пройдено</span>':p.tries?'<span class="tag l">повторение</span>':'<span class="tag">новое</span>';
+    return '<article class="card'+(p.st==='m'?' done':'')+'">'+
+     '<div class="head"><div class="tzg'+(len>=4?' xl':len>=2?' long':'')+'"><span class="zh">'+esc(w.hz)+'</span></div>'+
+     '<div><div class="py">'+esc(w.py)+'</div><div class="ru">'+esc(w.ru)+'</div>'+st+'</div></div>'+
+     '<ul class="ex">'+w.ex.map((e,i)=>'<li><div class="q">'+esc(e[2])+'</div>'+
+       '<form class="try" data-id="'+esc(id)+'" data-i="'+i+'"><input id="in-'+cid+'-'+i+'" autocomplete="off" lang="zh" placeholder="Напишите по-китайски"><button class="pri">Проверить</button></form>'+
+       '<div class="res" id="r-'+cid+'-'+i+'"></div>'+
+       '<button class="reveal" data-show="'+cid+'-'+i+'">Показать ответ</button><div class="ans" id="a-'+cid+'-'+i+'" hidden><span class="zh">'+esc(e[0])+'</span><br>'+esc(e[1]||'')+'</div></li>').join('')+'</ul>'+
+     '<div class="marks">'+
+       '<button class="m'+on('m')+'" data-mark="m" data-id="'+esc(id)+'"><span class="box">'+(on('m')?'✓':'')+'</span>Пройдено</button>'+
+       '<button class="d2'+on('d2')+'" data-mark="d2" data-id="'+esc(id)+'"><span class="box">'+(on('d2')?'✓':'')+'</span>Через 2 дня</button>'+
+       '<button class="w'+on('w')+'" data-mark="w" data-id="'+esc(id)+'"><span class="box">'+(on('w')?'✓':'')+'</span>Через неделю</button>'+
+     '</div></article>';
+  }).join('');
+}
+
+$('list').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const v=f.querySelector('input').value.trim();if(v)check(f.dataset.id,+f.dataset.i,v)});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mark){mark(b.dataset.id,b.dataset.mark)}
+  else if(b.dataset.show){const a=$('a-'+b.dataset.show);a.hidden=!a.hidden;b.textContent=a.hidden?'Показать ответ':'Скрыть ответ'}
+});
+
+$('impBtn').onclick=()=>{
+  const blocks=$('imp').value.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);
+  const have=new Set(allWords().map(w=>w.id));let added=0;
+  blocks.forEach(b=>{
+    const lines=b.split('\n').map(x=>x.split('|').map(s=>s.trim()));
+    const [h,...ex]=lines;if(!h[0]||have.has(h[0]))return;
+    S.custom.push({hz:h[0],py:h[1]||'',ru:h[2]||'',ex:ex.filter(x=>x[0]).map(x=>[x[0],x[1]||'',x[2]||''])});
+    have.add(h[0]);added++;
+  });
+  save();$('impMsg').textContent=added?'Добавлено слов: '+added:'Новых слов не найдено';$('imp').value='';render();
+};
+$('perDay').value=S.perDay||5;
+$('perDay').onchange=e=>{S.perDay=Math.max(1,Math.min(30,+e.target.value||5));delete S.plans[TODAY];save();render()};
+$('bakShow').onclick=()=>{$('bak').value=JSON.stringify(S);$('bakMsg').textContent='Скопируйте текст'};
+$('bakLoad').onclick=()=>{try{const o=JSON.parse($('bak').value);if(!o.prog)throw 0;S=Object.assign({prog:{},plans:{},custom:[],perDay:5},o);save();render();$('bakMsg').textContent='Восстановлено ✓'}catch(e){$('bakMsg').textContent='Не получилось прочитать копию'}};
+let armed=false;
+$('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Точно сбросить?';setTimeout(()=>{armed=false;e.target.textContent='Сбросить всё'},4000);return}S={prog:{},plans:{},custom:[],perDay:5};save();render();e.target.textContent='Сбросить всё';armed=false};
+
+render();
+}
+</script>
